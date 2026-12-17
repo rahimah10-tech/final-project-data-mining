@@ -2,47 +2,44 @@ import pandas as pd, streamlit as st
 from utils import FEATURES, load
 
 feat, res, ev, cen = load()
-st.title("Dataset dan Kualitas Data")
-st.write("Sumber: **Satu Data Jakarta**. Data mentah berisi jumlah penduduk per kelurahan, kelompok usia, dan jenis kelamin.")
+st.caption("DATA  /  SUMBER DAN PERSIAPAN")
+st.title("Dataset")
+st.write("Data penduduk DKI Jakarta menurut kelurahan, kelompok usia, dan jenis kelamin.")
+a,b,c = st.columns(3)
+a.metric("Data mentah", "34.176 baris")
+b.metric("Kolom", "9")
+c.metric("Wilayah", "267 kelurahan")
+st.caption("Sumber: Portal Satu Data Jakarta · File yang diunduh memuat tahun 2013–2016.")
 
-st.header("Permasalahan kualitas data")
-st.caption("Angka pada tabel ini dikutip dari laporan (data mentah tidak dimuat di aplikasi).")
-st.table(pd.DataFrame({
-    "Masalah": [
-        "Baris duplikat persis",
-        "Label kelompok usia terbaca sebagai tanggal oleh Excel",
-        "Label jenis kelamin tidak konsisten",
-        "Kelengkapan data tahun 2014 dan 2015",
-        "Kelengkapan kelompok usia di luar rentang analisis",
-    ],
-    "Temuan berdasarkan laporan": [
-        "13.423 baris duplikat persis ditemukan pada dataset mentah.",
-        "Label 9-MAY untuk usia 5–9 tahun dan 14-OCT untuk usia 10–14 tahun.",
-        "Ditemukan dua variasi label: LAKI LAKI dan LAKI-LAKI.",
-        "Setelah duplikat dihapus, kombinasi unik tahun 2014 sebanyak 3.103 dan tahun 2015 sebanyak 1.001, jauh di bawah 8.544 baris awal per tahun.",
-        "Perempuan usia di atas 75 tahun pada 2013 hanya tersedia di 92 dari 267 kelurahan; laki-laki usia 0–4 tahun pada 2016 hanya tersedia di 3 dari 267 kelurahan.",
-    ],
-}).set_index("Masalah"))
+st.subheader("Catatan kualitas data")
+st.caption("Temuan berikut diambil dari pemeriksaan yang dijelaskan dalam laporan.")
+issues = pd.DataFrame({
+    "Temuan": ["Duplikat persis", "Label usia", "Label jenis kelamin", "Kelengkapan 2014–2015", "Kelompok usia di luar cakupan"],
+    "Keterangan": [
+        "13.423 baris duplikat ditemukan.",
+        "9-MAY dan 14-OCT terbaca sebagai tanggal oleh Excel.",
+        "Terdapat label LAKI LAKI dan LAKI-LAKI.",
+        "Setelah duplikat dihapus: 3.103 kombinasi (2014) dan 1.001 (2015), dari 8.544 per tahun.",
+        "Perempuan >75 tahun (2013): 92/267 kelurahan; laki-laki 0–4 tahun (2016): 3/267 kelurahan."
+    ]
+})
+st.dataframe(issues, hide_index=True, width="stretch")
 
-st.header("Sebelum dan sesudah pembersihan")
-a, b = st.columns(2)
-a.metric("Data mentah", "34.176 baris × 9 kolom", help="Sesuai laporan; hanya memuat 2013–2016.")
-b.metric("Tabel fitur siap model", f"{len(feat):,} baris × {feat.shape[1]} kolom".replace(",", "."))
-
-st.header("Kelengkapan data per tahun")
-comp = feat.groupby("tahun").agg(jumlah_kelurahan=("nama_kelurahan", "nunique"),
-                                  jumlah_kecamatan=("nama_kecamatan", "nunique"),
-                                  total_penduduk_5_74=("total_5_74", "sum")).reset_index()
-comp["tahun"] = comp["tahun"].astype(str)
+st.subheader("Data siap analisis")
+a,b = st.columns(2)
+a.metric("Tahun yang digunakan", "2013 dan 2016")
+b.metric("Fitur", "15")
+comp = feat.groupby("tahun").agg(Kelurahan=("nama_kelurahan","nunique"),
+                                  Kecamatan=("nama_kecamatan","nunique"),
+                                  **{"Total penduduk usia 5–74":("total_5_74","sum")}).reset_index()
 st.dataframe(comp, hide_index=True, width="stretch")
-st.caption("Hanya 2013 dan 2016 yang lengkap untuk seluruh kelurahan. Data 2014 dan 2015 tidak lengkap sehingga tidak dipakai.")
+st.caption("2014 dan 2015 tidak digunakan karena data tidak lengkap. Analisis dibatasi pada usia 5–74 tahun.")
 
-st.header("Preview dataset fitur")
-yr = st.radio("Tahun", sorted(feat.tahun.unique()), horizontal=True)
-st.dataframe(feat[feat.tahun == yr].reset_index(drop=True), width="stretch", height=320)
+with st.expander("Lihat data fitur"):
+    yr = st.radio("Tahun", sorted(feat.tahun.unique()), horizontal=True)
+    st.dataframe(feat[feat.tahun == yr].reset_index(drop=True), hide_index=True, width="stretch", height=300)
 
-st.header("Daftar 15 fitur")
-rows = [(f"share_{c.split('_')[1]}", f"Proporsi penduduk usia {c.split('_')[1].replace('-', '–')} terhadap total penduduk usia 5–74")
-        for c in FEATURES[:-1]]
-rows.append(("sex_ratio", "Jumlah laki-laki dibagi jumlah perempuan"))
-st.dataframe(pd.DataFrame(rows, columns=["Fitur", "Rumus / makna"]), hide_index=True, width="stretch")
+with st.expander("Daftar fitur model"):
+    rows = [(f"share_{c.split('_')[1]}", f"Proporsi usia {c.split('_')[1].replace('-', '–')}") for c in FEATURES[:-1]]
+    rows.append(("sex_ratio", "Rasio laki-laki terhadap perempuan"))
+    st.dataframe(pd.DataFrame(rows, columns=["Fitur","Keterangan"]), hide_index=True, width="stretch")

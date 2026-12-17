@@ -2,37 +2,42 @@ import streamlit as st
 from utils import PROJECT as P, FEATURES, load
 
 feat, res, ev, cen = load()
-st.title("Pengelompokan Kelurahan DKI Jakarta")
-st.caption(f"{P['mata_kuliah']} · {P['kelompok']} · Dosen pengampu: {P['dosen']}")
-st.subheader(P["judul"])
-st.write("Anggota kelompok: " + ", ".join(P["anggota"]))
-st.warning("Hasil ini hanya pemetaan profil usia penduduk. Bukan rekomendasi kebijakan dan bukan hubungan sebab akibat.")
+st.caption("DATA MINING  /  DKI JAKARTA  /  2016")
+st.title("Profil usia penduduk per kelurahan")
+st.markdown("Pengelompokan 267 kelurahan menggunakan **K-Means**.")
+st.caption("Sumber data: Portal Satu Data Jakarta · Perbandingan tahun 2013 dan 2016")
 
-c = st.columns(5)
-c[0].metric("Kelurahan", res.nama_kelurahan.nunique())
-c[1].metric("Kecamatan", res.nama_kecamatan.nunique())
-c[2].metric("Kota/Kabupaten", res.nama_kabupaten_kota.nunique())
-c[3].metric("Fitur", len(FEATURES))
-c[4].metric("Jumlah cluster (k)", len(cen))
+m = st.columns(4)
+m[0].metric("Kelurahan", f"{res.nama_kelurahan.nunique():,}".replace(",", "."))
+m[1].metric("Kecamatan", f"{res.nama_kecamatan.nunique():,}".replace(",", "."))
+m[2].metric("Fitur model", len(FEATURES))
+m[3].metric("Cluster terpilih", len(cen))
 
-st.header("Tujuan")
-st.write("Mengelompokkan kelurahan di DKI Jakarta berdasarkan profil usia penduduk 5–74 tahun pada 2016 "
-         "menggunakan K-Means, lalu memeriksa pola tersebut pada data 2013.")
+left, right = st.columns([1.35, 1])
+with left:
+    with st.container(border=True):
+        st.subheader("Tentang analisis")
+        st.write("Kelurahan dikelompokkan berdasarkan kemiripan komposisi penduduk usia 5–74 tahun.")
+        st.write("Model dibentuk dari data 2016. Data 2013 digunakan untuk pemeriksaan silang.")
+with right:
+    with st.container(border=True):
+        st.subheader("Ringkasan metode")
+        st.markdown("- **Algoritma:** K-Means\n- **Fitur:** 14 proporsi usia + rasio jenis kelamin\n- **Skala:** StandardScaler\n- **Evaluasi:** Elbow, Silhouette, Davies-Bouldin")
 
-st.header("Alur CRISP-DM")
-for n, (t, d) in enumerate([
-    ("Business Understanding", "Merumuskan tujuan dan batasan penelitian."),
-    ("Data Understanding", "Memeriksa data Satu Data Jakarta dan masalah kualitasnya."),
-    ("Data Preparation", "Membersihkan data dan menyusun 15 fitur, lalu standardisasi (StandardScaler)."),
-    ("Modeling", "K-Means untuk k = 2 sampai 6 pada data 2016 (random_state=42, n_init=10)."),
-    ("Evaluation", "Elbow, Silhouette, Davies-Bouldin, ukuran cluster, dan pemeriksaan silang 2013."),
-    ("Deployment", "Hasil ditampilkan pada aplikasi Streamlit ini."),
-], 1):
-    st.markdown(f"**{n}. {t}** — {d}")
+st.subheader("Alur analisis")
+steps = st.columns(6)
+for col, title, desc in zip(steps,
+    ["Business","Data","Preparation","Modeling","Evaluation","Deployment"],
+    ["Tujuan","Pemeriksaan","Pembersihan","K-Means","Penilaian","Streamlit"]):
+    with col:
+        with st.container(border=True):
+            st.markdown(f"**{title}**")
+            st.caption(desc)
 
-st.header("Ringkasan Dataset dan Model")
-a, b = st.columns(2)
-a.markdown("**Dataset**\n- Sumber: Satu Data Jakarta\n- Tahun dianalisis: 2013 dan 2016\n"
-           "- Fitur: 14 proporsi kelompok usia (5–74 tahun) dan 1 rasio jenis kelamin (laki-laki/perempuan)")
-b.markdown("**Model**\n- Algoritma: K-Means, dilatih pada 2016\n- Data 2013 hanya dipakai sebagai pemeriksaan silang\n"
-           "- Metrik evaluasi: Elbow, Silhouette, Davies-Bouldin")
+with st.expander("Tim penyusun"):
+    st.write("**" + P["kelompok"] + "**")
+    for person in P["anggota"]:
+        st.write("· " + person)
+    st.caption("Dosen pengampu: " + P["dosen"])
+
+st.caption("Hasil merupakan pemetaan profil usia. Tidak digunakan untuk menyimpulkan sebab-akibat atau menetapkan kebijakan.")
