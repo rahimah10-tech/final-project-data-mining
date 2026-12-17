@@ -39,10 +39,10 @@ div[data-testid="stAlert"] { background:#26202b; border:1px solid #57425f; borde
 """, unsafe_allow_html=True)
 
 pages = [
-    st.Page("views/beranda.py", title="Ringkasan", icon=":material/home:", default=True),
-    st.Page("views/dataset.py", title="Dataset", icon=":material/table_view:"),
-    st.Page("views/eda.py", title="Eksplorasi", icon=":material/query_stats:"),
-    st.Page("views/evaluasi.py", title="Evaluasi", icon=":material/assessment:"),
-    st.Page("views/hasil.py", title="Hasil Clustering", icon=":material/map:"),
+    st.Page("views/beranda.py", title="Ringkasan", icon="◈", default=True),
+    st.Page("views/dataset.py", title="Dataset", icon="▤"),
+    st.Page("views/eda.py", title="Eksplorasi", icon="⌁"),
+    st.Page("views/evaluasi.py", title="Evaluasi", icon="◫"),
+    st.Page("views/hasil.py", title="Hasil cluster", icon="◉"),
 ]
 st.navigation(pages).run()
