@@ -5,7 +5,6 @@ feat, res, ev, cen = load()
 st.caption("DATA MINING  /  DKI JAKARTA  /  2016")
 st.title("Profil Usia Penduduk per Kelurahan di DKI Jakarta")
 st.markdown("267 kelurahan dikelompokkan menjadi dua cluster berdasarkan kemiripan komposisi usia penduduknya, menggunakan metode **K-Means**.")
-st.caption("Sumber data: Portal Satu Data Jakarta")
 
 m = st.columns(4)
 m[0].metric("Kelurahan", f"{res.nama_kelurahan.nunique():,}".replace(",", "."))
@@ -40,4 +39,3 @@ with st.expander("Tim penyusun"):
         st.write("· " + person)
     st.caption("Dosen pengampu: " + P["dosen"])
 
-st.caption("Hasil merupakan pemetaan profil usia. Tidak digunakan untuk menyimpulkan sebab-akibat atau menetapkan kebijakan.")
