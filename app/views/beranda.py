@@ -3,7 +3,7 @@ from utils import PROJECT as P, FEATURES, load
 
 feat, res, ev, cen = load()
 st.caption("DATA MINING  /  DKI JAKARTA  /  2016")
-st.title("Profil usia penduduk per kelurahan di DKI Jakarta")
+st.title("Profil Usia Penduduk per Kelurahan di DKI Jakarta")
 st.markdown("267 kelurahan dikelompokkan menjadi 2 kelompok berdasarkan kemiripan komposisi usia penduduknya, menggunakan metode **K-Means**.")
 st.caption("Sumber data: Portal Satu Data Jakarta")
 
