@@ -3,9 +3,9 @@ from utils import PROJECT as P, FEATURES, load
 
 feat, res, ev, cen = load()
 st.caption("DATA MINING  /  DKI JAKARTA  /  2016")
-st.title("Profil usia penduduk per kelurahan")
-st.markdown("Pengelompokan 267 kelurahan menggunakan **K-Means**.")
-st.caption("Sumber data: Portal Satu Data Jakarta · Perbandingan tahun 2013 dan 2016")
+st.title("Profil usia penduduk per kelurahan di DKI Jakarta")
+st.markdown("267 kelurahan dikelompokkan menjadi 2 kelompok berdasarkan kemiripan komposisi usia penduduknya, menggunakan metode **K-Means**.")
+st.caption("Sumber data: Portal Satu Data Jakarta")
 
 m = st.columns(4)
 m[0].metric("Kelurahan", f"{res.nama_kelurahan.nunique():,}".replace(",", "."))
@@ -17,8 +17,8 @@ left, right = st.columns([1.35, 1])
 with left:
     with st.container(border=True):
         st.subheader("Tentang analisis")
-        st.write("Kelurahan dikelompokkan berdasarkan kemiripan komposisi penduduk usia 5–74 tahun.")
-        st.write("Model dibentuk dari data 2016. Data 2013 digunakan untuk pemeriksaan silang.")
+        st.write("Kelurahan dikelompokkan berdasarkan kemiripan proporsi penduduk usia 5–74 tahun.")
+        st.write("Pengelompokan utama menggunakan data 2016. Data 2013 digunakan untuk memeriksa kesamaan pola.    ")
 with right:
     with st.container(border=True):
         st.subheader("Ringkasan metode")
