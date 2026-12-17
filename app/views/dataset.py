@@ -4,23 +4,23 @@ from utils import FEATURES, load
 feat, res, ev, cen = load()
 st.caption("DATA  /  SUMBER DAN PERSIAPAN")
 st.title("Dataset")
-st.write("Data penduduk DKI Jakarta menurut kelurahan, kelompok usia, dan jenis kelamin.")
+st.write("Data Jumlah Penduduk Provinsi DKI Jakarta Berdasarkan Kelompok Usia dan Jenis Kelamin Tahun 2013–2021")
+st.caption("Catatan: judulnya menyebut 2013–2021, tapi isi file-nya hanya 2013–2016.")
+st.caption("Sumber: Portal Satu Data Jakarta")
 a,b,c = st.columns(3)
-a.metric("Data mentah", "34.176 baris")
+a.metric("Data mentah", "34.176 Baris")
 b.metric("Kolom", "9")
-c.metric("Wilayah", "267 kelurahan")
-st.caption("Sumber: Portal Satu Data Jakarta · File yang diunduh memuat tahun 2013–2016.")
+c.metric("Wilayah", "267 Kelurahan")
 
 st.subheader("Catatan kualitas data")
-st.caption("Temuan berikut diambil dari pemeriksaan yang dijelaskan dalam laporan.")
 issues = pd.DataFrame({
-    "Temuan": ["Duplikat persis", "Label usia", "Label jenis kelamin", "Kelengkapan 2014–2015", "Kelompok usia di luar cakupan"],
+    "Temuan": ["Duplikat persis", "Label usia", "Label jenis kelamin", "Data 2014–2015 tidak dipakai (tidak lengkap)", "Kelompok usia di luar cakupan"],
     "Keterangan": [
         "13.423 baris duplikat ditemukan.",
         "9-MAY dan 14-OCT terbaca sebagai tanggal oleh Excel.",
         "Terdapat label LAKI LAKI dan LAKI-LAKI.",
-        "Setelah duplikat dihapus: 3.103 kombinasi (2014) dan 1.001 (2015), dari 8.544 per tahun.",
-        "Perempuan >75 tahun (2013): 92/267 kelurahan; laki-laki 0–4 tahun (2016): 3/267 kelurahan."
+        "Dari seharusnya 8.544 baris per tahun, setelah duplikat dihapus tersisa 3.103 baris (2014) dan 1.001 baris (2015).",
+        "Usia 0–4 tahun dan di atas 75 tahun dikeluarkan karena datanya tidak lengkap di semua kelurahan."
     ]
 })
 st.dataframe(issues, hide_index=True, width="stretch")
@@ -42,4 +42,4 @@ with st.expander("Lihat data fitur"):
 with st.expander("Daftar fitur model"):
     rows = [(f"share_{c.split('_')[1]}", f"Proporsi usia {c.split('_')[1].replace('-', '–')}") for c in FEATURES[:-1]]
     rows.append(("sex_ratio", "Rasio laki-laki terhadap perempuan"))
-    st.dataframe(pd.DataFrame(rows, columns=["Fitur","Keterangan"]), hide_index=True, width="stretch")
+    st.dataframe(pd.DataFrame(rows, columns=["Nama kolom","Arti"]), hide_index=True, width="stretch")
