@@ -6,11 +6,11 @@ from utils import FEATURES, LBL, PIPELINE, RAW_INFO, load
 
 feat, res, ev, cen = load()
 
-hero("Data · Sumber dan persiapan", "Dataset", "dan pembersihannya",
+hero("Data · Sumber dan persiapan", "Dataset", "dan Pembersihannya",
      "Data Jumlah Penduduk Provinsi DKI Jakarta Berdasarkan Kelompok Usia dan Jenis Kelamin, "
      "Portal Satu Data Jakarta (diakses 4 Desember 2026). Judul halaman menyebut 2013–2021, "
      "tetapi file yang terunduh hanya berisi 2013–2016.",
-     chips=["Sumber: Satu Data Jakarta", "File mentah tidak diubah", "Diolah di Google Colab"])
+     chips=["Sumber: Satu Data Jakarta"])
 st.write("")
 
 m = st.columns(4)
