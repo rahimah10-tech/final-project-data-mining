@@ -33,8 +33,8 @@ with left:
             textfont=dict(color="white"),
             hovertemplate="%{y}<br>%{x:,.0f} baris<extra></extra>"))
         chart(fig, height=320, margin=dict(l=0, r=0, t=10, b=0))
-        st.caption("Tahap terakhir mengubah bentuk tabel: 28 baris (14 usia × 2 jenis kelamin) per kelurahan "
-                   "dijadikan satu baris berisi 15 fitur.")
+        st.caption("**Tahap terakhir mengubah bentuk tabel: 28 baris (14 usia × 2 jenis kelamin) per kelurahan "
+                   "dijadikan satu baris berisi 15 fitur.**")
 
 with right:
     with st.container(border=True):
@@ -50,7 +50,7 @@ with right:
                       annotation_text="harapan 8.544 kombinasi", annotation_position="top right")
         fig.update_layout(yaxis=dict(range=[0, 10000], title="Kombinasi"), xaxis_title="Tahun")
         chart(fig, height=320, margin=dict(l=0, r=0, t=10, b=0))
-        st.caption("Biru tua = tahun yang dipakai (2013 dan 2016). Abu-abu = dibuang karena tidak lengkap.")
+        st.caption("**Biru tua = tahun yang dipakai (2013 dan 2016). Abu-abu = dibuang karena tidak lengkap.**")
 
 st.write("")
 with st.container(border=True):
