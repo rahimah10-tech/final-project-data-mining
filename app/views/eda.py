@@ -7,7 +7,7 @@ from utils import AGE_COLS, GROUPS, LBL, grouped, load
 
 feat, *_ = load()
 
-hero("Data · Eksplorasi", "Eksplorasi", "komposisi usia",
+hero("Data · Eksplorasi", "Eksplorasi", "Komposisi Usia",
      "Pilih tahun, wilayah, dan kelompok usia untuk melihat kelurahan mana yang paling menonjol "
      "dan bagaimana komposisi usianya.")
 st.write("")
