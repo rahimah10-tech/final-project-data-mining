@@ -1,0 +1,13 @@
+[theme]
+base = "light"
+primaryColor = "#2F6BFF"
+backgroundColor = "#EEF2F8"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#1B2559"
+font = "Plus Jakarta Sans:https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+baseRadius = "full"
+borderColor = "#E3E8F2"
+showWidgetBorder = true
+
+[client]
+toolbarMode = "minimal"
