@@ -12,7 +12,7 @@ n = len(res)
 size = res.cluster.value_counts()
 lansia = (old_share(res) * 100).groupby(res.cluster).mean()
 
-hero("Data Mining · DKI Jakarta · 2016", "Profil Usia Penduduk", "per Kelurahan",
+hero("Data Mining · DKI Jakarta · 2016", "Profil Usia Penduduk", "Per Kelurahan",
      f"{n} kelurahan di DKI Jakarta dikelompokkan dengan <b>K-Means</b> berdasarkan kemiripan komposisi "
      "usia penduduk 5–74 tahun. Data 2016 dipakai untuk membentuk cluster, data 2013 sebagai cek silang.",
      chips=[f"k = {k_best} cluster", "Data 2016", "Cek silang 2013", f"{len(FEATURES)} fitur"])
