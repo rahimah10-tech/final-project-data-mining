@@ -9,7 +9,7 @@ older, NAMA = profiles()
 dec, k_best, batas = k_decision()
 n = len(res)
 
-hero("Model · Evaluasi", "Evaluasi model", "dan pemilihan k",
+hero("Model · Evaluasi", "Evaluasi Model", "dan Pemilihan k",
      f"K-Means diuji untuk k = 2 sampai 6 pada data 2016. Jumlah cluster dipilih dengan aturan: "
      f"tidak boleh ada cluster di bawah 5% dari {n} kelurahan, lalu Silhouette tertinggi.",
      chips=[f"k terpilih = {k_best}", "random_state = 42", "n_init = 10"])
