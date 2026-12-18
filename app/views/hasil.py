@@ -13,7 +13,7 @@ res = res.assign(cluster=res.cluster.astype(int), lansia=old_share(res) * 100)
 res["Profil"] = res.cluster.map(lambda c: f"Cluster {c} · {NAMA[c]}")
 n = len(res)
 
-hero("Hasil · K-Means", "Hasil", "pengelompokan",
+hero("Hasil · K-Means", "Hasil", "Pengelompokan",
      f"Model k = 2 pada data 2016. Label profil ditentukan dari rata-rata proporsi usia 55–74 tahun. "
      "Interpretasi hanya mendeskripsikan data, bukan hubungan sebab-akibat.",
      chips=[f"{n} kelurahan", "Data 2016", "k = 2"])
